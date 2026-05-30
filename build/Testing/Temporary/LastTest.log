@@ -1,0 +1,192 @@
+Start testing: May 30 22:14 Malay Peninsula Standard Time
+----------------------------------------------------------
+1/9 Testing: test_exceptions
+1/9 Test: test_exceptions
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_exceptions.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_exceptions" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 3 | 3 passed | 0 failed | 0 skipped
+[doctest] assertions: 3 | 3 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   0.33 sec
+----------------------------------------------------------
+Test Passed.
+"test_exceptions" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_exceptions" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/9 Testing: test_utils
+2/9 Test: test_utils
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_utils.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_utils" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases:  5 |  5 passed | 0 failed | 0 skipped
+[doctest] assertions: 19 | 19 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   0.43 sec
+----------------------------------------------------------
+Test Passed.
+"test_utils" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_utils" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/9 Testing: test_config
+3/9 Test: test_config
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_config.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_config" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+[doctest] assertions: 2 | 2 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   1.58 sec
+----------------------------------------------------------
+Test Passed.
+"test_config" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_config" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/9 Testing: test_session
+4/9 Test: test_session
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_session.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_session" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+[doctest] assertions: 3 | 3 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   1.78 sec
+----------------------------------------------------------
+Test Passed.
+"test_session" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_session" time elapsed: 00:00:01
+----------------------------------------------------------
+
+5/9 Testing: test_item
+5/9 Test: test_item
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_item.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_item" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 5 | 5 passed | 0 failed | 0 skipped
+[doctest] assertions: 7 | 7 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   8.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_item" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_item" time elapsed: 00:00:08
+----------------------------------------------------------
+
+6/9 Testing: test_files
+6/9 Test: test_files
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_files.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_files" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 2 | 2 passed | 0 failed | 0 skipped
+[doctest] assertions: 4 | 4 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   3.87 sec
+----------------------------------------------------------
+Test Passed.
+"test_files" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_files" time elapsed: 00:00:03
+----------------------------------------------------------
+
+7/9 Testing: test_search
+7/9 Test: test_search
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_search.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_search" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+[doctest] assertions: 1 | 1 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   1.77 sec
+----------------------------------------------------------
+Test Passed.
+"test_search" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_search" time elapsed: 00:00:01
+----------------------------------------------------------
+
+8/9 Testing: test_iarequest
+8/9 Test: test_iarequest
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_iarequest.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_iarequest" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 2 | 2 passed | 0 failed | 0 skipped
+[doctest] assertions: 3 | 3 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   2.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_iarequest" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_iarequest" time elapsed: 00:00:02
+----------------------------------------------------------
+
+9/9 Testing: test_api
+9/9 Test: test_api
+Command: "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/test_api.exe"
+Directory: C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build
+"test_api" start time: May 30 22:14 Malay Peninsula Standard Time
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 5 | 5 passed | 0 failed | 0 skipped
+[doctest] assertions: 8 | 8 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   5.23 sec
+----------------------------------------------------------
+Test Passed.
+"test_api" end time: May 30 22:14 Malay Peninsula Standard Time
+"test_api" time elapsed: 00:00:05
+----------------------------------------------------------
+
+End testing: May 30 22:14 Malay Peninsula Standard Time

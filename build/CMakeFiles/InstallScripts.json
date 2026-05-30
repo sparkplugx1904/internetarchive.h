@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/cmake_install.cmake",
+		"C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/_deps/cpp-httplib-build/cmake_install.cmake",
+		"C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/_deps/nlohmann-json-build/cmake_install.cmake",
+		"C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/_deps/doctest-build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

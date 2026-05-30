@@ -1,0 +1,3 @@
+C:\msys64\ucrt64\bin\cmake.exe -E rm -f CMakeFiles\test_utils.dir/objects.a
+C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\test_utils.dir/objects.a @CMakeFiles\test_utils.dir\objects1.rsp
+C:\msys64\ucrt64\bin\c++.exe -Wl,--whole-archive CMakeFiles\test_utils.dir/objects.a -Wl,--no-whole-archive -o test_utils.exe -Wl,--out-implib,libtest_utils.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\test_utils.dir\linkLibs.rsp

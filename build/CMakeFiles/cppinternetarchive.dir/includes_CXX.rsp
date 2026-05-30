@@ -1,0 +1,1 @@
+-IC:/Users/Ananda/Documents/GitHub/cppinternetarchive/include -IC:/Users/Ananda/Documents/GitHub/cppinternetarchive/build -I"C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/_deps/nlohmann-json-src/include" -isystem "C:/Users/Ananda/Documents/GitHub/cppinternetarchive/build/_deps/cpp-httplib-src"

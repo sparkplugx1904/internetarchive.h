@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cppinternetarchive — C++ Internet Archive Library</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --sidebar: #1a1d23;
+    --sidebar-text: #c9d1d9;
+    --sidebar-hover: #30363d;
+    --accent: #58a6ff;
+    --border: #d0d7de;
+    --text: #24292f;
+    --code-bg: #f6f8fa;
+    --code-border: #e1e4e8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.6;
+    display: flex; min-height: 100vh;
+  }
+  /* ─── Sidebar ─── */
+  .sidebar {
+    width: 280px; background: var(--sidebar); color: var(--sidebar-text);
+    padding: 0; position: fixed; top: 0; left: 0; height: 100vh;
+    overflow-y: auto; z-index: 100;
+  }
+  .sidebar-header {
+    padding: 1rem 1.25rem; border-bottom: 1px solid #30363d;
+  }
+  .sidebar-header h2 { font-size: 1.1rem; color: #fff; margin: 0; }
+  .sidebar-header .sub { font-size: 0.8rem; color: #8b949e; margin-top: 2px; }
+  .sidebar ul { list-style: none; padding: 0.5rem 0; }
+  .sidebar li a {
+    display: block; padding: 0.4rem 1.25rem; color: var(--sidebar-text);
+    text-decoration: none; font-size: 0.875rem; transition: background .15s;
+    border-left: 3px solid transparent;
+  }
+  .sidebar li a:hover, .sidebar li a.active {
+    background: var(--sidebar-hover); color: #fff; border-left-color: var(--accent);
+  }
+  .sidebar .section-label {
+    padding: 0.6rem 1.25rem 0.2rem; font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.05em; color: #6e7681; font-weight: 600;
+  }
+  /* ─── Main ─── */
+  .main { margin-left: 280px; flex: 1; padding: 2rem 3rem 4rem; max-width: 960px; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.5rem; margin: 2rem 0 0.75rem; padding-bottom: 0.3rem;
+       border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+  p, li { margin-bottom: 0.5rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.875em; background: var(--code-bg); padding: 2px 6px;
+    border-radius: 4px; border: 1px solid var(--code-border);
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--code-border);
+    border-radius: 6px; padding: 1rem; overflow-x: auto; margin-bottom: 1rem;
+    font-size: 0.85rem; line-height: 1.5;
+  }
+  pre code { background: none; border: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .badge {
+    display: inline-block; background: #ddf4ff; color: #0969da;
+    font-size: 0.75rem; padding: 0 6px; border-radius: 3px; font-weight: 500;
+  }
+  @media (max-width: 768px) {
+    .sidebar { width: 100%; height: auto; position: relative; }
+    .main { margin-left: 0; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== SIDEBAR ====== -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>cppinternetarchive</h2>
+    <div class="sub">v5.9.0 &middot; C++17</div>
+  </div>
+  <ul>
+    <li class="section-label">Getting Started</li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#building">Building</a></li>
+    <li><a href="#configuration">Configuration</a></li>
+
+    <li class="section-label">Core API</li>
+    <li><a href="#session">Session</a></li>
+    <li><a href="#free-functions">Free Functions</a></li>
+
+    <li class="section-label">Items &amp; Files</li>
+    <li><a href="#items">Items</a></li>
+    <li><a href="#download">Downloading</a></li>
+    <li><a href="#upload">Uploading</a></li>
+    <li><a href="#metadata">Modifying Metadata</a></li>
+    <li><a href="#file-ops">File Operations</a></li>
+
+    <li class="section-label">Search</li>
+    <li><a href="#search">Search</a></li>
+
+    <li class="section-label">Tasks</li>
+    <li><a href="#tasks">Tasks &amp; Catalog</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#flags">Flags</a></li>
+
+    <li class="section-label">Advanced</li>
+    <li><a href="#account">Account</a></li>
+    <li><a href="#auth">Authentication</a></li>
+    <li><a href="#request-builders">Request Builders</a></li>
+    <li><a href="#utilities">Utilities</a></li>
+    <li><a href="#exceptions">Exceptions</a></li>
+
+    <li class="section-label">CLI</li>
+    <li><a href="#cli">CLI Tool</a></li>
+
+    <li class="section-label">Reference</li>
+    <li><a href="#api-ref">API Reference</a></li>
+  </ul>
+</nav>
+
+<!-- ====== MAIN ====== -->
+<div class="main">
+
+<h1>cppinternetarchive</h1>
+<p>C++17 port of <a href="https://github.com/jjjake/internetarchive">internetarchive Python library</a> v5.9.0.
+Provides access to the <a href="https://archive.org">Internet Archive</a> API with a Python-like interface.</p>
+
+<pre><code>#include &lt;internetarchive/internetarchive.h&gt;
+using namespace internetarchive;
+
+auto item = get_item("nasa");
+for (auto&amp; f : item.get_files({"JPEG"})) {
+    f.download();
+}</code></pre>
+
+<!-- ─── Overview ─── -->
+<h2 id="overview">Overview</h2>
+<p>cppinternetarchive wraps the Internet Archive public API in a modern C++ interface.
+Key features:</p>
+<ul>
+  <li>Fetch and manipulate items, files, metadata</li>
+  <li>Upload/download files with S3 authentication</li>
+  <li>Search items (scrape, advanced, full-text)</li>
+  <li>Submit and monitor catalog tasks (derive, fixer, dark/undark)</li>
+  <li>Manage reviews, flags, simple lists</li>
+  <li>Account management (lock/unlock)</li>
+  <li>Automatic dependency fetching via CMake FetchContent</li>
+  <li>Single header <code>internetarchive.h</code> entry point</li>
+</ul>
+
+<!-- ─── Building ─── -->
+<h2 id="building">Building</h2>
+<h3>Requirements</h3>
+<ul>
+  <li>C++17 compiler (GCC 8+, Clang 7+, MSVC 2019+)</li>
+  <li>CMake 3.20+</li>
+  <li>Dependencies fetched automatically: cpp-httplib v0.18.1, nlohmann/json v3.11.3</li>
+</ul>
+<h3>Build &amp; Test</h3>
+<pre><code>git clone &lt;repo&gt;
+cd cppinternetarchive
+cmake -B build -G "MinGW Makefiles"
+cmake --build build -j1
+ctest --test-dir build</code></pre>
+<p>Output: <code>build/libcppinternetarchive.a</code> (static library), <code>build/ia.exe</code> (CLI).</p>
+
+<!-- ─── Configuration ─── -->
+<h2 id="configuration">Configuration</h2>
+<p>Configuration is stored in an INI file at <code>~/.config/internetarchive/ia.ini</code>
+(or <code>%USERPROFILE%/.config/internetarchive/ia.ini</code> on Windows).
+Environment variables <code>IA_ACCESS_KEY_ID</code> and <code>IA_SECRET_ACCESS_KEY</code> override file values.</p>
+
+<pre><code>#include &lt;internetarchive/config.h&gt;
+
+// Parse config file
+json cfg = parse_config_file();
+json cfg2 = parse_config_file("/path/to/ia.ini");
+
+// Merge with env vars
+json merged = get_config(json::object(), "");
+
+// Authenticate and save
+auto auth = get_auth_config("user@example.com", "password");
+write_config_file(auth);</code></pre>
+
+<h3>Config file format</h3>
+<pre><code>[general]
+screenname = myuser
+
+[s3]
+access = YOUR_ACCESS_KEY
+secret = YOUR_SECRET_KEY
+
+[cookies]
+logged-in-user = user@example.com
+logged-in-sig = ...</code></pre>
+
+<!-- ─── Session ─── -->
+<h2 id="session">Session</h2>
+<p><code>ArchiveSession</code> is the core class managing HTTP connections and S3 authentication.
+All API operations originate from a session.</p>
+
+<pre><code>#include &lt;internetarchive/session.h&gt;
+
+// Create from default config
+ArchiveSession session;
+
+// Explicit config, optional debug
+ArchiveSession session(cfg, "/path/to/ia.ini", true);</code></pre>
+
+<h3>Properties</h3>
+<table>
+  <tr><th>Member</th><th>Type</th><th>Description</th></tr>
+  <tr><td><code>protocol</code></td><td><code>std::string</code></td><td><code>"https:"</code> or <code>"http:"</code></td></tr>
+  <tr><td><code>host</code></td><td><code>std::string</code></td><td><code>"archive.org"</code> (or custom)</td></tr>
+  <tr><td><code>access_key</code></td><td><code>std::string</code></td><td>S3 access key (may be empty)</td></tr>
+  <tr><td><code>secret_key</code></td><td><code>std::string</code></td><td>S3 secret key (may be empty)</td></tr>
+  <tr><td><code>user_email</code></td><td><code>std::string</code></td><td>Logged-in user email</td></tr>
+  <tr><td><code>user_agent</code></td><td><code>std::string</code></td><td><code>"internetarchive/5.9.0 ..."</code></td></tr>
+  <tr><td><code>max_retries</code></td><td><code>int</code></td><td>Default 3</td></tr>
+  <tr><td><code>headers</code></td><td><code>httplib::Headers</code></td><td>Default request headers</td></tr>
+</table>
+
+<h3>HTTP Methods</h3>
+<pre><code>auto res = session.get("/metadata/nasa", params, extra_headers);
+auto res = session.post("/services/tasks.php", params, body, extra_headers, content_type);
+auto res = session.put("/metadata/nasa", params, body, extra_headers);
+auto res = session.del("/metadata/nasa/file.txt", params, extra_headers);</code></pre>
+<p>All methods automatically apply S3 authentication when access/secret keys are set.</p>
+
+<h3>Core Operations</h3>
+<pre><code>auto item   = session.get_item("nasa");
+auto md     = session.get_metadata("nasa");
+auto search = session.search_items("nasa moon");
+auto tasks  = session.get_tasks("nasa");
+auto result = session.submit_task("nasa", "derive.php", "# comment");
+
+bool overloaded = session.s3_is_overloaded("nasa");
+std::string who = session.whoami();</code></pre>
+
+<h3>Logging</h3>
+<pre><code>session.set_file_logger("debug", "/tmp/ia.log");
+session.set_stream_logger("info");</code></pre>
+
+<!-- ─── Free Functions ─── -->
+<h2 id="free-functions">Free Functions (API)</h2>
+<p>Convenience functions that manage sessions internally.</p>
+
+<pre><code>#include &lt;internetarchive/api.h&gt;
+
+// Session
+auto session = get_session();
+auto session = get_session(cfg, "/path/to/ia.ini");
+
+// Items
+auto item = get_item("nasa");
+auto item = get_item("nasa", cfg, "", &amp;session);
+
+// Search
+auto search = search_items("nasa");
+auto search = search_items("nasa", {"identifier","title"},
+                            {"downloads desc"}, {{"rows","50"}});
+
+// Metadata
+auto res = modify_metadata("nasa", {{"title","New Title"}});
+
+// Upload / Download / Delete
+auto uploads   = upload("nasa", {"/path/to/file.jpg"});
+auto downloads = download("nasa", {}, {"JPEG"});
+auto deletes   = delete_files("nasa", {}, {"TEXT"});
+
+// Tasks
+auto tasks = get_tasks("nasa");
+
+// Configuration
+std::string path = configure("user@example.com", "password");
+
+// User info
+json info = get_user_info(access_key, secret_key);</code></pre>
+
+<!-- ─── Items ─── -->
+<h2 id="items">Items</h2>
+<p>An <code>Item</code> represents an Internet Archive item (or collection).</p>
+
+<pre><code>#include &lt;internetarchive/item.h&gt;
+
+auto item = session.get_item("nasa");</code></pre>
+
+<h3>Properties</h3>
+<table>
+  <tr><th>Member</th><th>Type</th><th>Description</th></tr>
+  <tr><td><code>exists</code></td><td><code>bool</code></td><td>Whether item exists on archive.org</td></tr>
+  <tr><td><code>is_dark</code></td><td><code>bool</code></td><td>Whether item is dark (hidden)</td></tr>
+  <tr><td><code>identifier</code></td><td><code>std::string</code></td><td>Item identifier</td></tr>
+  <tr><td><code>item_metadata</code></td><td><code>json</code></td><td>Full API response JSON</td></tr>
+  <tr><td><code>metadata</code></td><td><code>json</code></td><td>Metadata section only</td></tr>
+  <tr><td><code>files_list</code></td><td><code>std::vector&lt;json&gt;</code></td><td>File listing</td></tr>
+  <tr><td><code>files_count</code></td><td><code>int</code></td><td>Number of files</td></tr>
+  <tr><td><code>item_size</code></td><td><code>int64_t</code></td><td>Total size in bytes</td></tr>
+  <tr><td><code>reviews_list</code></td><td><code>std::vector&lt;json&gt;</code></td><td>User reviews</td></tr>
+  <tr><td><code>tasks</code></td><td><code>json</code></td><td>Task information</td></tr>
+  <tr><td><code>created</code></td><td><code>std::string</code></td><td>Creation date</td></tr>
+  <tr><td><code>updated</code></td><td><code>std::string</code></td><td>Last updated date</td></tr>
+</table>
+
+<h3>URLs</h3>
+<pre><code>item.urls.details;   // https://archive.org/details/nasa
+item.urls.metadata;  // https://archive.org/metadata/nasa
+item.urls.download;  // https://archive.org/download/nasa
+item.urls.history;   // https://archive.org/history/nasa
+item.urls.edit;      // https://archive.org/edit/nasa
+item.urls.manage;    // https://archive.org/manage/nasa
+
+item.wikilink;       // "* [https://...] -- Title"
+</code></pre>
+
+<h3>Identifier Availability</h3>
+<pre><code>if (item.identifier_available()) {
+    // identifier can be used for a new item
+}</code></pre>
+
+<h3>Collection</h3>
+<p><code>Collection</code> is an alias for <code>Item</code> with the same interface:</p>
+<pre><code>Collection coll = session.get_item("library_of_congress");</code></pre>
+
+<!-- ─── Download ─── -->
+<h2 id="download">Downloading Files</h2>
+
+<h3>Item-level download</h3>
+<pre><code>std::vector&lt;int&gt; statuses = item.download();
+
+// Filter by format
+item.download({}, {"JPEG", "PDF"});
+
+// Filter by glob
+item.download({}, {}, "*.jpg");
+item.download({}, {}, "*.jpg", "*thumb*");  // exclude pattern
+
+// Options
+item.download(
+    {}, {}, "", "",       // files, formats, glob, exclude
+    false,                // dry_run
+    false,                // verbose
+    false,                // ignore_existing
+    false,                // checksum (skip if MD5 matches)
+    false,                // checksum_archive
+    "",                   // destdir
+    false,                // no_directory
+    2,                    // retries
+    false,                // ignore_errors
+    false,                // on_the_fly
+    false,                // count_views
+    nullptr               // progress callback
+);</code></pre>
+
+<h3>Progress callback</h3>
+<pre><code>item.download({}, {}, "*.jpg", "", false, false, false,
+    false, false, "", false, 2, false, false, false,
+    [](int64_t downloaded, int64_t total) {
+        printf("\r%lld / %lld", downloaded, total);
+    }
+);</code></pre>
+<p>Returns <code>std::vector&lt;int&gt;</code> of HTTP status codes (200&nbsp;=&nbsp;success, -1&nbsp;=&nbsp;error).</p>
+
+<h3>On-the-fly files</h3>
+<pre><code>auto files = item.get_files({}, {}, "", "", true);  // include OTF
+// OTF files: EPUB, MOBI, DAISY, MARCXML generated by archive.org on request</code></pre>
+
+<h3>Per-file download</h3>
+<pre><code>auto files = item.get_files({"*.jpg"});
+for (auto&amp; f : files) {
+    httplib::Result res = f.download(
+        "", false, false, false, false, "", 2, false,
+        false, false, json::object(), false, "", "", nullptr
+    );
+    if (res) {
+        printf("Downloaded: %s (status %d)\n",
+               f.name.c_str(), res->status);
+    }
+}</code></pre>
+
+<!-- ─── Upload ─── -->
+<h2 id="upload">Uploading Files</h2>
+
+<h3>Item-level upload</h3>
+<pre><code>auto statuses = item.upload({"/path/to/photo.jpg", "/path/to/doc.pdf"});
+
+// With metadata and options
+auto statuses = item.upload(
+    {"/path/to/photo.jpg"},
+    {{"title", "My Photo"}},      // item metadata
+    {},                           // headers
+    "",                           // access_key
+    "",                           // secret_key
+    true,                         // queue_derive
+    true,                         // verbose
+    true,                         // verify
+    true,                         // checksum
+    false,                        // delete_after
+    3,                            // retries
+    false,                        // debug
+    true                          // validate_identifier
+);</code></pre>
+<p>Returns <code>std::vector&lt;int&gt;</code> of status codes.</p>
+
+<h3>Single file upload</h3>
+<pre><code>int status = item.upload_file(
+    "/path/to/photo.jpg",
+    "remote_name.jpg",            // key (defaults to filename)
+    {{"title","Photo"}},          // item metadata
+    {},                           // file-specific metadata
+    {},                           // headers
+    "", "",                       // access_key, secret_key
+    true,                         // queue_derive
+    true,                         // verbose
+    true,                         // verify
+    true,                         // checksum
+    false,                        // delete_after
+    3,                            // retries
+    false,                        // debug
+    true                          // validate_identifier
+);</code></pre>
+<p>Upload uses S3 PUT to <code>s3.us.archive.org/&lt;identifier&gt;/&lt;key&gt;</code>
+with <code>x-archive-meta-*</code>, <code>x-archive-queue-derive</code>, and S3 auth headers.</p>
+
+<!-- ─── Metadata ─── -->
+<h2 id="metadata">Modifying Metadata</h2>
+
+<h3>Replace</h3>
+<pre><code>httplib::Result res = item.modify_metadata(
+    {{"title", "New Title"}, {"subject", "updated"}}
+);</code></pre>
+
+<h3>Append</h3>
+<pre><code>// Append to string
+item.modify_metadata({{"description", "additional text"}},
+                     "", true);           // append=true
+
+// Append to array/list
+item.modify_metadata({{"subject", "new-tag"}},
+                     "", false, {}, true); // append_list=true
+
+// Insert at position
+item.modify_metadata({{"subject[0]", "first"}},
+                     "", false, {}, false, true); // insert=true</code></pre>
+
+<h3>Partial / Conditional</h3>
+<pre><code>// Target a sub-path
+item.modify_metadata({{"name", "newfile.txt"}},
+                     "files/file.txt");
+
+// Conditional — only apply if current value matches
+item.modify_metadata({{"title", "New Title"}},
+                     "", false,
+                     {{"title", "Old Title"}});   // expect</code></pre>
+
+<h3>Priority &amp; Debug</h3>
+<pre><code>item.modify_metadata(
+    {{"title", "Urgent"}},
+    "", false, {}, false, false,
+    10,                             // priority
+    "custom_key", "custom_secret",
+    true,                           // debug (preview, no write)
+    true                            // reduced_priority
+);</code></pre>
+
+<!-- ─── File Ops ─── -->
+<h2 id="file-ops">File Operations</h2>
+
+<h3>Getting Files</h3>
+<pre><code>#include &lt;internetarchive/files.h&gt;
+
+auto files = item.get_files({"file.txt"});
+auto files = item.get_files({}, {"JPEG", "PDF"});
+auto files = item.get_files({}, {}, "*.jpg", "*thumb*");
+
+File f = item.get_file("photo.jpg");</code></pre>
+
+<h3>File Properties</h3>
+<table>
+  <tr><th>Member</th><th>Type</th><th>Description</th></tr>
+  <tr><td><code>identifier</code></td><td><code>std::string</code></td><td>Item identifier</td></tr>
+  <tr><td><code>name</code></td><td><code>std::string</code></td><td>Filename</td></tr>
+  <tr><td><code>url</code></td><td><code>std::string</code></td><td>Download URL</td></tr>
+  <tr><td><code>size</code></td><td><code>int64_t</code></td><td>File size in bytes</td></tr>
+  <tr><td><code>format</code></td><td><code>std::string</code></td><td>Format (JPEG, PDF, etc.)</td></tr>
+  <tr><td><code>source</code></td><td><code>std::string</code></td><td><code>"original"</code> or <code>"derivative"</code></td></tr>
+  <tr><td><code>md5</code></td><td><code>std::string</code></td><td>MD5 checksum</td></tr>
+  <tr><td><code>sha1</code></td><td><code>std::string</code></td><td>SHA-1 checksum</td></tr>
+  <tr><td><code>crc32</code></td><td><code>std::string</code></td><td>CRC32 checksum</td></tr>
+  <tr><td><code>mtime</code></td><td><code>double</code></td><td>Modification time</td></tr>
+  <tr><td><code>exists</code></td><td><code>bool</code></td><td>File metadata found</td></tr>
+  <tr><td><code>is_otf</code></td><td><code>bool</code></td><td>On-the-fly generated</td></tr>
+  <tr><td><code>metadata</code></td><td><code>json</code></td><td>Raw file metadata</td></tr>
+</table>
+
+<h3>Delete File</h3>
+<pre><code>httplib::Result res = f.delete_file(
+    true,       // cascade_delete
+    "", "",     // access_key, secret_key
+    true,       // verbose
+    false,      // debug
+    2,          // retries
+    {}          // extra headers
+);</code></pre>
+
+<!-- ─── Search ─── -->
+<h2 id="search">Search</h2>
+
+<h3>Basic</h3>
+<pre><code>#include &lt;internetarchive/search.h&gt;
+
+Search search = session.search_items("nasa moon landing");
+// or
+Search search = search_items("nasa moon landing");
+
+// Range-based for
+for (auto&amp; result : search) {
+    std::cout &lt;&lt; result.value("identifier", "?") &lt;&lt; std::endl;
+}
+
+// Iterator API
+auto it = search.iter_as_results();
+for (; it != SearchIterator{}; ++it) {
+    json doc = *it;
+}</code></pre>
+
+<h3>Advanced</h3>
+<pre><code>Search search = session.search_items(
+    "nasa",
+    {"identifier", "title", "downloads"},   // fields
+    {"downloads desc"},                     // sort
+    {{"rows", "100"}, {"page", "1"}},       // params
+    false,                                  // full_text_search
+    false,                                  // dsl_fts
+    {},                                     // request_kwargs
+    5                                       // max_retries
+);</code></pre>
+
+<h3>Full-Text Search</h3>
+<pre><code>Search search = session.search_items(
+    "moon landing",
+    {"identifier", "title"}, {}, {{"size","50"}},
+    true    // full_text_search (prefixes query with "!L ")
+);</code></pre>
+
+<h3>Results as Items</h3>
+<pre><code>for (auto&amp; result : search.iter_as_items()) {
+    // Fetches full item metadata per result (additional HTTP request each)
+    std::string id = result.value("identifier", "");
+}</code></pre>
+
+<h3>Result Count</h3>
+<pre><code>int total = search.num_found();</code></pre>
+
+<!-- ─── Tasks ─── -->
+<h2 id="tasks">Tasks &amp; Catalog</h2>
+
+<h3>CatalogTask</h3>
+<pre><code>#include &lt;internetarchive/catalog.h&gt;
+
+CatalogTask task(task_json);
+task.identifier;    // item identifier
+task.task_id;       // numeric ID
+task.server;        // server
+task.cmd;           // "derive.php", "fixer.php"
+task.submitter;     // who submitted
+task.submittime;    // timestamp
+task.color;         // status
+
+// Fetch full log
+std::string log = task.task_log(session);</code></pre>
+
+<h3>Task Operations on Item</h3>
+<pre><code>// Derive
+item.derive(0, "", false, json::object(), {});
+
+// Fixer
+item.fixer({"noop", "repair_mets"}, 0, false, {}, {});
+
+// Dark (hide item)
+item.dark("Violation of terms");
+// Undark (make public)
+item.undark("Content resolved");</code></pre>
+
+<h3>Task Queries</h3>
+<pre><code>json summary = item.get_task_summary();
+// {"pending":0, "running":0, "failed":0, "succeeded":1}
+
+bool done = item.no_tasks_pending();
+
+auto history = item.get_history();
+auto catalog = item.get_catalog();
+auto all     = item.get_all_item_tasks();</code></pre>
+
+<h3>Catalog Class</h3>
+<pre><code>Catalog catalog(session);
+json summary = catalog.get_summary("nasa");
+auto tasks   = catalog.get_tasks("nasa", {{"limit","50"}});
+auto res     = catalog.submit_task("nasa", "derive.php", "# comment");
+auto rate    = catalog.get_rate_limit("derive.php");</code></pre>
+
+<!-- ─── Reviews ─── -->
+<h2 id="reviews">Reviews</h2>
+<pre><code>// Get
+httplib::Result reviews = item.get_review();
+if (reviews) {
+    json j = json::parse(reviews->body, nullptr, false);
+}
+
+// Submit
+item.review("Great item!", "I really enjoyed this.", 5);
+
+// Index / Noindex
+item.index_review("username");
+item.noindex_review("", "Screen Name");
+
+// Delete
+item.delete_review("username");</code></pre>
+
+<!-- ─── Flags ─── -->
+<h2 id="flags">Flags</h2>
+<pre><code>// Get all flags
+httplib::Result res = item.get_flags();
+
+// Add / Delete
+item.add_flag("category_name");
+item.add_flag("category_name", "@username");
+item.delete_flag("category_name");
+
+// Remove from simple list
+item.remove_from_simplelist("parent_id", "list_name");</code></pre>
+
+<!-- ─── Account ─── -->
+<h2 id="account">Account Management</h2>
+<pre><code>#include &lt;internetarchive/account.h&gt;
+
+// From API response
+Account acct = Account::from_json(response_json, &amp;session);
+
+// From identifier lookup
+Account acct = Account::from_account_lookup(
+    "email", "user@example.com", &amp;session);
+
+// Properties
+acct.locked;
+acct.verified;
+acct.email;
+acct.screenname;
+acct.itemname;
+
+// Lock / Unlock
+acct.lock("Spam account");
+acct.unlock("Appeal approved");
+
+// Serialize
+json data = acct.to_json();</code></pre>
+
+<!-- ─── Auth ─── -->
+<h2 id="auth">Authentication</h2>
+<pre><code>#include &lt;internetarchive/auth.h&gt;
+
+// S3Auth — sign existing headers
+S3Auth auth(access_key, secret_key);
+httplib::Headers signed_h = auth.apply(existing_headers);
+
+// S3PostAuth — append auth to POST body
+S3PostAuth post_auth(access_key, secret_key);
+std::string signed_body = post_auth.append_to_body(body);</code></pre>
+
+<!-- ─── Request Builders ─── -->
+<h2 id="request-builders">Request Builders</h2>
+
+<h3>S3Request</h3>
+<pre><code>#include &lt;internetarchive/iarequest.h&gt;
+
+S3Request req(
+    "PUT",
+    "https://s3.us.archive.org/nasa/photo.jpg",
+    {},                             // base headers
+    "",                             // body
+    {{"title","Photo"}},            // item metadata
+    {},                             // file metadata
+    true,                           // queue_derive
+    access_key,
+    secret_key
+);
+httplib::Headers h = req.prepare_headers();</code></pre>
+
+<h3>MetadataRequest</h3>
+<pre><code>MetadataRequest md_req(
+    "POST", "/metadata/nasa",
+    {{"title","New Title"}},        // metadata changes
+    {},                             // headers
+    current_metadata,               // source (for patch generation)
+    "", 0, access_key, secret_key,
+    false, {}, false, false, false  // append, expect, etc.
+);
+auto [body, headers] = md_req.prepare();</code></pre>
+
+<h3>Helper Functions</h3>
+<pre><code>json prepared = prepare_metadata(new_md, source_md, append, append_list, insert);
+json patch    = prepare_patch(new_md, source_md, append, expect, append_list, insert);
+json tgt_patch = prepare_target_patch(new_md, source_md, append, "files/file.txt");
+json f_patch   = prepare_files_patch(new_md, files_md, "files/photo.jpg", false);</code></pre>
+
+<!-- ─── Utilities ─── -->
+<h2 id="utilities">Utilities</h2>
+<pre><code>#include &lt;internetarchive/utils.h&gt;
+
+// MD5
+std::string hash = get_md5(file_stream);
+std::string hash = get_md5("/path/to/file");
+
+// File info
+int64_t size = get_file_size("/path/to/file");
+bool is_dir  = is_dir("/path");
+
+// Path normalization
+std::string normal = norm_filepath("//path//to//file");
+
+// Glob
+auto pats = flatten_pipe_patterns("*.jpg;*.png");
+bool m    = fnmatch("*.jpg", "photo.jpg");       // true
+
+// S3 identifier validation
+bool valid = validate_s3_identifier("nasa");      // true
+
+// URL encoding
+std::string enc = url_encode("a/b");              // "a%2Fb"
+
+// JSON helpers
+json updated = deep_update(dest, source);
+json cleaned = remove_none(obj);
+json deleted = delete_items_from_dict(obj, "REMOVE_TAG");
+
+// Metadata key validation
+bool valid_key = is_valid_metadata_key("title");  // true
+
+// Identifier-to-Item mapping
+IdentifierListAsItems ids(
+    {"nasa", "library_of_congress"},
+    [](const std::string&amp; id) { return json(); }
+);
+json first = ids[0];
+json by_id = ids["nasa"];
+
+// Cookie parsing
+auto cookies = parse_dict_cookies("key1=val1; key2=val2");
+
+// Progress callback type
+using ProgressCallback = std::function&lt;void(int64_t, int64_t)&gt;;
+
+// Directory iteration
+auto entries = iter_directory("/path/to/files");
+
+// Recursive count
+auto [cnt, sz] = recursive_file_count_and_size(
+    {"/path/to/files"},
+    [](const std::string&amp; p) { return get_md5(p); }
+);
+
+// Re-raise with message
+try { ... }
+catch (const std::exception&amp; e) {
+    reraise_modify(e, " while processing " + filename, true);
+}
+
+// Windows path sanitization
+std::string safe = sanitize_filename("file:name?.txt");
+bool on_windows = is_windows();</code></pre>
+
+<!-- ─── Exceptions ─── -->
+<h2 id="exceptions">Exceptions</h2>
+<p>All exceptions inherit from <code>std::runtime_error</code>:</p>
+
+<table>
+  <tr><th>Exception</th><th>When Thrown</th></tr>
+  <tr><td><code>AuthenticationError</code></td><td>No S3 keys configured</td></tr>
+  <tr><td><code>ItemLocateError</code></td><td>Item is dark or does not exist</td></tr>
+  <tr><td><code>InvalidChecksumError</code></td><td>File corrupt, checksums do not match</td></tr>
+  <tr><td><code>InvalidIdentifierError</code></td><td>Invalid S3 identifier format</td></tr>
+  <tr><td><code>AccountAPIError</code></td><td>Account API error</td></tr>
+  <tr><td><code>DirectoryTraversalError</code></td><td>Path traversal detected</td></tr>
+  <tr><td><code>IABaseError</code></td><td>Generic Internet Archive error</td></tr>
+</table>
+
+<pre><code>#include &lt;internetarchive/exceptions.h&gt;
+
+try {
+    item.upload_file("/nonexistent/file.jpg");
+} catch (const AuthenticationError&amp; e) {
+    // handle missing keys
+} catch (const ItemLocateError&amp; e) {
+    // handle dark/missing item
+} catch (const InvalidIdentifierError&amp; e) {
+    // handle bad identifier
+}</code></pre>
+
+<!-- ─── CLI ─── -->
+<h2 id="cli">CLI Tool</h2>
+<p>Built as <code>build/ia.exe</code>:</p>
+
+<pre><code>ia help
+ia version
+ia configure --user ... --password ...
+ia download &lt;identifier&gt;
+ia metadata &lt;identifier&gt;
+ia search &lt;query&gt;</code></pre>
+
+<p>Commands: <code>download</code>, <code>upload</code>, <code>metadata</code>, <code>delete</code>, <code>search</code>,
+<code>list</code>, <code>tasks</code>, <code>reviews</code>, <code>copy</code>, <code>move</code>, <code>flag</code>, <code>configure</code>,
+<code>account</code>, <code>version</code>.</p>
+
+<!-- ─── API Reference ─── -->
+<h2 id="api-ref">API Reference</h2>
+<table>
+  <tr><th>Class / Function</th><th>Header</th><th>Description</th></tr>
+  <tr><td><code>ArchiveSession</code></td><td><code>session.h</code></td><td>Core session, manages HTTP and auth</td></tr>
+  <tr><td><code>Item</code> / <code>Collection</code></td><td><code>item.h</code></td><td>Archive.org item</td></tr>
+  <tr><td><code>File</code></td><td><code>files.h</code></td><td>Single file within an item</td></tr>
+  <tr><td><code>Search</code> / <code>SearchIterator</code></td><td><code>search.h</code></td><td>Search iteration</td></tr>
+  <tr><td><code>Catalog</code> / <code>CatalogTask</code></td><td><code>catalog.h</code></td><td>Task management</td></tr>
+  <tr><td><code>Account</code></td><td><code>account.h</code></td><td>User account management</td></tr>
+  <tr><td><code>S3Auth</code> / <code>S3PostAuth</code></td><td><code>auth.h</code></td><td>Request signing</td></tr>
+  <tr><td><code>S3Request</code> / <code>MetadataRequest</code></td><td><code>iarequest.h</code></td><td>Request builders</td></tr>
+  <tr><td><code>get_session()</code></td><td><code>api.h</code></td><td>Free session factory</td></tr>
+  <tr><td><code>get_item()</code></td><td><code>api.h</code></td><td>Free item fetcher</td></tr>
+  <tr><td><code>search_items()</code></td><td><code>api.h</code></td><td>Free search</td></tr>
+  <tr><td><code>configure()</code></td><td><code>api.h</code></td><td>Auth configuration</td></tr>
+  <tr><td><code>get_auth_config()</code></td><td><code>config.h</code></td><td>Authenticate with email/password</td></tr>
+  <tr><td><code>parse_config_file()</code></td><td><code>config.h</code></td><td>Parse IA INI config</td></tr>
+  <tr><td><code>get_md5()</code>, <code>url_encode()</code>, etc.</td><td><code>utils.h</code></td><td>Utility functions</td></tr>
+</table>
+
+<hr>
+<p style="color:#6e7681;font-size:0.85rem;margin-top:3rem">
+  cppinternetarchive v5.9.0 &mdash; C++ port of internetarchive Python library.
+  Generated from source headers.
+</p>
+
+</div><!-- .main -->
+
+<!-- Simple active link highlighting -->
+<script>
+(function() {
+  var links = document.querySelectorAll('.sidebar a');
+  var sections = document.querySelectorAll('h2[id]');
+  function highlight() {
+    var scrollY = window.scrollY + 80;
+    var current = '';
+    sections.forEach(function(s) {
+      if (s.offsetTop <= scrollY) current = s.id;
+    });
+    links.forEach(function(a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', highlight);
+  highlight();
+})();
+</script>
+</body>
+</html>

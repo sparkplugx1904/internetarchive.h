@@ -1,0 +1,2 @@
+C:\msys64\ucrt64\bin\ar.exe qc libdoctest_with_main.a CMakeFiles/doctest_with_main.dir/doctest/parts/doctest.cpp.obj
+C:\msys64\ucrt64\bin\ranlib.exe libdoctest_with_main.a

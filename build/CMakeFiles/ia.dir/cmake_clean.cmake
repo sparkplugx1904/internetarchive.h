@@ -1,0 +1,43 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/ia.dir/cli/cli_utils.cpp.obj"
+  "CMakeFiles/ia.dir/cli/cli_utils.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_account.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_account.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_configure.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_configure.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_copy.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_copy.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_delete.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_delete.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_download.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_download.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_flag.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_flag.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_list.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_list.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_metadata.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_metadata.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_move.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_move.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_reviews.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_reviews.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_search.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_search.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_simplelists.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_simplelists.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_tasks.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_tasks.cpp.obj.d"
+  "CMakeFiles/ia.dir/cli/ia_upload.cpp.obj"
+  "CMakeFiles/ia.dir/cli/ia_upload.cpp.obj.d"
+  "ia.exe"
+  "ia.exe.manifest"
+  "ia.pdb"
+  "libia.dll.a"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/ia.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()
