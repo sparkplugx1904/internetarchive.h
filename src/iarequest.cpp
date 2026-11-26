@@ -333,6 +333,18 @@ static bool is_multi_target(const json& metadata) {
     return false;
 }
 
+static std::string encode_form_data(const json& data) {
+    std::string body;
+    for (auto& [key, value] : data.items()) {
+        if (!body.empty()) body += "&";
+        const std::string value_string = value.is_string()
+            ? value.get<std::string>()
+            : value.dump();
+        body += url_encode(key) + "=" + url_encode(value_string);
+    }
+    return body;
+}
+
 std::pair<std::string, httplib::Headers> MetadataRequest::prepare() const {
     httplib::Headers h = headers;
     if (reduced_priority) {
@@ -373,8 +385,7 @@ std::pair<std::string, httplib::Headers> MetadataRequest::prepare() const {
         json data_obj;
         data_obj["-changes"] = changes.dump();
         data_obj["priority"] = (priority == 0) ? -5 : priority;
-        body_data = data_obj.dump();
-        h.emplace("Content-Type", "application/json");
+        body_data = encode_form_data(data_obj);
     } else {
         std::string tgt = target.empty() ? "metadata" : target;
         json patch;
@@ -397,14 +408,13 @@ std::pair<std::string, httplib::Headers> MetadataRequest::prepare() const {
         data_obj["-patch"] = patch.dump();
         data_obj["-target"] = tgt;
         data_obj["priority"] = (priority == 0) ? -5 : priority;
-        body_data = data_obj.dump();
-        h.emplace("Content-Type", "application/json");
+        body_data = encode_form_data(data_obj);
+    }
 
-        // Append auth to body
-        if (!access_key.empty() && !secret_key.empty()) {
-            S3PostAuth auth(access_key, secret_key);
-            body_data = auth.append_to_body(body_data);
-        }
+    h.emplace("Content-Type", "application/x-www-form-urlencoded");
+    if (!access_key.empty() && !secret_key.empty()) {
+        S3PostAuth auth(access_key, secret_key);
+        body_data = auth.append_to_body(body_data);
     }
 
     return {body_data, h};

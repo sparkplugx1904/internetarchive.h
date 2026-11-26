@@ -7,8 +7,11 @@
 #include <sstream>
 #include <cstdlib>
 #include <regex>
+#include <filesystem>
 
 namespace internetarchive {
+
+namespace fs = std::filesystem;
 
 static std::string find_config_file(const std::string& config_file) {
     if (!config_file.empty()) {
@@ -157,17 +160,9 @@ std::string write_config_file(const json& auth_config,
 
     std::ofstream out(path);
     if (!out.is_open()) {
-        // Try to create parent directories
-        auto pos = path.find_last_of("/\\");
-        if (pos != std::string::npos) {
-            std::string dir = path.substr(0, pos);
-            std::string mkdir_cmd;
-#ifdef _WIN32
-            mkdir_cmd = "if not exist \"" + dir + "\" mkdir \"" + dir + "\"";
-#else
-            mkdir_cmd = "mkdir -p \"" + dir + "\"";
-#endif
-            std::system(mkdir_cmd.c_str());
+        const auto parent = fs::path(path).parent_path();
+        if (!parent.empty()) {
+            fs::create_directories(parent);
         }
         out.open(path);
     }
@@ -175,6 +170,9 @@ std::string write_config_file(const json& auth_config,
     if (!out.is_open()) {
         throw std::runtime_error("Cannot write config file: " + path);
     }
+
+    fs::permissions(path, fs::perms::owner_read | fs::perms::owner_write,
+                    fs::perm_options::replace);
 
     // Write INI format
     for (auto& [section, values] : existing.items()) {

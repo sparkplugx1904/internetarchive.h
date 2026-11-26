@@ -86,11 +86,25 @@ httplib::Result File::download(const std::string& file_path,
                                 ProgressCallback progress_cb) const {
     if (!session_) return httplib::Result{};
 
-    std::string local_path = file_path.empty() ? name : file_path;
-
-    if (!destdir.empty()) {
-        local_path = destdir + "/" + local_path;
+    fs::path output_path = file_path.empty() ? fs::path(name) : fs::path(file_path);
+    if (file_path.empty() || !destdir.empty()) {
+        if (output_path.has_root_path()) {
+            throw std::invalid_argument("Download path must be relative.");
+        }
+        output_path = output_path.lexically_normal();
+        for (const auto& component : output_path) {
+            if (component == "..") {
+                throw std::invalid_argument("Download path cannot escape its destination directory.");
+            }
+        }
+        if (output_path.empty() || output_path == ".") {
+            throw std::invalid_argument("Download path must name a file.");
+        }
     }
+    if (!destdir.empty()) {
+        output_path = (fs::path(destdir) / output_path).lexically_normal();
+    }
+    const std::string local_path = output_path.string();
 
     // Check if file exists
     if (!return_responses && fs::exists(local_path)) {

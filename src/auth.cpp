@@ -1,5 +1,6 @@
 #include "internetarchive/auth.h"
 #include "internetarchive/exceptions.h"
+#include "internetarchive/utils.h"
 
 namespace internetarchive {
 
@@ -22,7 +23,7 @@ httplib::Headers S3Auth::apply(httplib::Headers headers) const {
 
 std::string S3PostAuth::append_to_body(const std::string& body) const {
     std::string result = body;
-    result += "&access=" + access_key + "&secret=" + secret_key;
+    result += "&access=" + url_encode(access_key) + "&secret=" + url_encode(secret_key);
     return result;
 }
 

@@ -462,7 +462,7 @@ httplib::Result Item::modify_metadata(
     cli.set_connection_timeout(60);
 
     auto res = cli.Post(("/metadata/" + identifier).c_str(), headers, body,
-                         "application/json");
+                         "application/x-www-form-urlencoded");
 
     if (refresh_after) {
         const_cast<Item*>(this)->refresh();

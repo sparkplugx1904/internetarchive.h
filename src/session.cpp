@@ -14,8 +14,35 @@
 #include <thread>
 #include <chrono>
 #include <regex>
+#include <cctype>
 
 namespace internetarchive {
+
+static bool is_valid_dns_host(const std::string& value) {
+    if (value.empty() || value.size() > 253) return false;
+
+    size_t label_length = 0;
+    bool label_starts_with_hyphen = false;
+    char previous = '\0';
+
+    for (unsigned char ch : value) {
+        if (ch == '.') {
+            if (label_length == 0 || label_starts_with_hyphen || previous == '-') {
+                return false;
+            }
+            label_length = 0;
+            label_starts_with_hyphen = false;
+        } else if (std::isalnum(ch) || ch == '-') {
+            if (label_length == 0) label_starts_with_hyphen = ch == '-';
+            if (++label_length > 63) return false;
+        } else {
+            return false;
+        }
+        previous = static_cast<char>(ch);
+    }
+
+    return label_length > 0 && !label_starts_with_hyphen && previous != '-';
+}
 
 static httplib::Headers merge_headers(const httplib::Headers& base,
                                        const httplib::Headers& extra) {
@@ -49,8 +76,24 @@ ArchiveSession::ArchiveSession(const json& config,
         ? this->config["general"]["host"].get<std::string>()
         : "archive.org";
 
-    if (host.find("archive.org") == std::string::npos) {
+    std::transform(host.begin(), host.end(), host.begin(),
+                   [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+
+    constexpr char archive_suffix[] = ".archive.org";
+    const std::string suffix(archive_suffix);
+    const bool is_archive_host =
+        host == "archive.org" ||
+        (host.size() > suffix.size() &&
+         host.compare(host.size() - suffix.size(), suffix.size(), suffix) == 0);
+
+    if (!is_archive_host) {
+        if (host.find("archive.org") != std::string::npos) {
+            throw std::invalid_argument("Host must be archive.org or a subdomain of archive.org.");
+        }
         host += ".archive.org";
+    }
+    if (!is_valid_dns_host(host)) {
+        throw std::invalid_argument("Invalid Internet Archive host.");
     }
 
     protocol = secure ? "https:" : "http:";
@@ -73,6 +116,10 @@ ArchiveSession::ArchiveSession(const json& config,
     secret_key = this->config.contains("s3") && this->config["s3"].contains("secret")
         && this->config["s3"]["secret"].is_string()
         ? this->config["s3"]["secret"].get<std::string>() : "";
+
+    if (!secure && (!access_key.empty() || !secret_key.empty())) {
+        throw std::invalid_argument("S3 credentials cannot be used with an insecure connection.");
+    }
 
     // User-Agent
     user_agent = generate_user_agent(access_key);
